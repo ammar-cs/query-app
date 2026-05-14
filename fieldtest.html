@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUERY — Field Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ── Fixed Header ── -->
+    <header class="site-header">
+      <a href="index.html" class="site-logo">QUERY</a>
+
+      <nav class="header-center">
+        <a href="index.html" class="nav-link">Missions</a>
+        <a href="flashcards.html" class="nav-link">Flashcards</a>
+        <a href="fieldtest.html" class="nav-link active">Field Test</a>
+        <a href="warroom.html" class="nav-link">War Room</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="rank-badge" id="rank-badge-header">Recruit</span>
+        <div class="xp-container">
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+          <span class="xp-number" id="xp-number">0 XP</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main-content">
+      <section class="quiz-section" id="quiz-section">
+
+        <div class="section-header">
+          <span class="section-title" id="quiz-mission-title">Loading...</span>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-track" style="margin-bottom:24px;">
+          <div class="progress-bar-fill" id="quiz-progress" style="width:0%"></div>
+        </div>
+
+        <!-- Question card -->
+        <div class="quiz-question-card">
+          <div class="quiz-q-number" id="quiz-q-number">Question 1 of 8</div>
+          <div class="quiz-q-text" id="quiz-q-text">Loading question...</div>
+          <div class="quiz-options" id="quiz-options">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="quiz-explanation" id="quiz-explanation"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="quiz-nav">
+          <a href="flashcards.html" class="quiz-btn" id="back-to-cards">← REVIEW CARDS</a>
+          <button class="quiz-btn primary" id="quiz-next-btn" disabled>NEXT →</button>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ── Bottom Bar ── -->
+    <div class="bottom-bar">
+      <a href="index.html" class="quiz-btn" style="font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:10px 22px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all 200ms ease;background:transparent;color:var(--text);text-decoration:none;">
+        ← MISSIONS
+      </a>
+      <a href="warroom.html" class="continue-btn">
+        WAR ROOM →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- XP Toast -->
+  <div class="xp-toast" id="xp-toast"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('mission') || '1';
+      const backLink = document.getElementById('back-to-cards');
+      if (backLink) backLink.href = `flashcards.html?mission=${m}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUERY — Flashcards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ── Fixed Header ── -->
+    <header class="site-header">
+      <a href="index.html" class="site-logo">QUERY</a>
+
+      <nav class="header-center">
+        <a href="index.html" class="nav-link">Missions</a>
+        <a href="flashcards.html" class="nav-link active">Flashcards</a>
+        <a href="fieldtest.html" class="nav-link">Field Test</a>
+        <a href="warroom.html" class="nav-link">War Room</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="rank-badge" id="rank-badge-header">Recruit</span>
+        <div class="xp-container">
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+          <span class="xp-number" id="xp-number">0 XP</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main-content">
+      <section class="flashcard-section" id="flashcard-section">
+
+        <div class="section-header">
+          <span class="section-title" id="fc-mission-title">Loading...</span>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="fc-progress" style="width:0%"></div>
+        </div>
+
+        <!-- Counter -->
+        <div class="card-counter" id="fc-counter">
+          <span>CARD 1 / 15</span>
+          <span>0 CORRECT · 0 MISSED</span>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="flashcard-wrapper" id="fc-wrapper">
+          <div class="flashcard-inner" id="fc-inner">
+            <!-- Front -->
+            <div class="flashcard-face front">
+              <p class="flashcard-hint">CLICK TO REVEAL ANSWER</p>
+              <p class="flashcard-question" id="fc-question">Loading question...</p>
+            </div>
+            <!-- Back -->
+            <div class="flashcard-face back">
+              <p class="flashcard-hint">ANSWER</p>
+              <p class="flashcard-answer" id="fc-answer">Loading answer...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls (shown after flip) -->
+        <div class="flashcard-controls" id="fc-controls" style="opacity:0">
+          <button class="fc-btn wrong" onclick="markCard('wrong')">✕ MISSED</button>
+          <button class="fc-btn skip" onclick="markCard('skip')">→ SKIP</button>
+          <button class="fc-btn correct" onclick="markCard('correct')">✓ GOT IT</button>
+        </div>
+
+        <p class="muted mono" style="text-align:center;font-size:0.6rem;letter-spacing:0.1em;margin-top:8px;">
+          CLICK CARD TO FLIP · THEN MARK YOUR RESULT
+        </p>
+
+      </section>
+    </main>
+
+    <!-- ── Bottom Bar ── -->
+    <div class="bottom-bar">
+      <a href="index.html" class="quiz-btn" style="font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:10px 22px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all 200ms ease;background:transparent;color:var(--text);text-decoration:none;">
+        ← MISSIONS
+      </a>
+      <a href="fieldtest.html" class="continue-btn" id="goto-quiz">
+        FIELD TEST →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- XP Toast -->
+  <div class="xp-toast" id="xp-toast"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Wire up goto-quiz link with mission param
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('mission') || '1';
+      const link = document.getElementById('goto-quiz');
+      if (link) link.href = `fieldtest.html?mission=${m}`;
+    });
+  </script>
+</body>
+</html>

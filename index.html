@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUERY — Mission Briefing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ── Fixed Header ── -->
+    <header class="site-header">
+      <a href="index.html" class="site-logo">QUERY</a>
+
+      <nav class="header-center">
+        <a href="index.html" class="nav-link active">Missions</a>
+        <a href="flashcards.html" class="nav-link">Flashcards</a>
+        <a href="fieldtest.html" class="nav-link">Field Test</a>
+        <a href="warroom.html" class="nav-link">War Room</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="rank-badge" id="rank-badge-header">Recruit</span>
+        <div class="xp-container">
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+          <span class="xp-number" id="xp-number">0 XP</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main-content">
+
+      <!-- Countdown -->
+      <section class="countdown-section">
+        <div class="countdown-grid">
+          <div class="countdown-unit">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-days">00</div>
+            </div>
+            <span class="countdown-label">Days</span>
+          </div>
+
+          <div class="countdown-sep">:</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-hours">00</div>
+            </div>
+            <span class="countdown-label">Hours</span>
+          </div>
+
+          <div class="countdown-sep">:</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-minutes">00</div>
+            </div>
+            <span class="countdown-label">Minutes</span>
+          </div>
+
+          <div class="countdown-sep">:</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-seconds">00</div>
+            </div>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="countdown-rank-line" id="countdown-rank">
+          Current rank: <span>Recruit</span>
+        </p>
+      </section>
+
+      <!-- Mission Map -->
+      <section class="missions-section">
+        <div class="section-header">
+          <span class="section-title">Missions</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="mission-grid" id="mission-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Bottom Bar ── -->
+    <div class="bottom-bar">
+      <span class="continue-btn-meta" id="continue-label">Mission 1: Distributed Database Issues</span>
+      <a href="flashcards.html?mission=1" class="continue-btn" id="continue-btn">
+        CONTINUE MISSION →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- XP Toast -->
+  <div class="xp-toast" id="xp-toast"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
